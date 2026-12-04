@@ -1,0 +1,106 @@
+{
+  "version": "4",
+  "revision": "1",
+  "accountId": "local",
+  "projectId": "local",
+  "environmentKey": "local",
+  "sdkKey": "local-fallback",
+  "anonymizeIP": true,
+  "botFiltering": false,
+  "sendFlagDecisions": true,
+  "attributes": [],
+  "audiences": [],
+  "typedAudiences": [],
+  "groups": [],
+  "integrations": [],
+  "variables": [],
+  "events": [
+    { "id": "100001", "key": "reservation_click", "experimentIds": ["200001", "200002"] }
+  ],
+  "featureFlags": [
+    {
+      "id": "300001",
+      "key": "rise_home_promo",
+      "rolloutId": "400001",
+      "experimentIds": ["200001"],
+      "variables": [{ "id": "500001", "key": "contentful_entry_id", "type": "string", "defaultValue": "ex-he-home" }]
+    },
+    {
+      "id": "300002",
+      "key": "rise_cta",
+      "rolloutId": "400002",
+      "experimentIds": ["200002"],
+      "variables": [{ "id": "500002", "key": "contentful_entry_id", "type": "string", "defaultValue": "ex-ct-reserve-now" }]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "200001",
+      "key": "rise_home_promo_test",
+      "layerId": "600001",
+      "status": "Running",
+      "audienceIds": [],
+      "audienceConditions": [],
+      "forcedVariations": {},
+      "variations": [
+        { "id": "700001", "key": "percent_off", "featureEnabled": true, "variables": [{ "id": "500001", "value": "ex-he-promo-percent-off" }] },
+        { "id": "700002", "key": "deals", "featureEnabled": true, "variables": [{ "id": "500001", "value": "ex-he-promo-deals" }] }
+      ],
+      "trafficAllocation": [
+        { "entityId": "700001", "endOfRange": 5000 },
+        { "entityId": "700002", "endOfRange": 10000 }
+      ]
+    },
+    {
+      "id": "200002",
+      "key": "rise_cta_test",
+      "layerId": "600002",
+      "status": "Running",
+      "audienceIds": [],
+      "audienceConditions": [],
+      "forcedVariations": {},
+      "variations": [
+        { "id": "700003", "key": "reserve_now", "featureEnabled": true, "variables": [{ "id": "500002", "value": "ex-ct-reserve-now" }] },
+        { "id": "700004", "key": "reserve_for_pickup", "featureEnabled": true, "variables": [{ "id": "500002", "value": "ex-ct-reserve-for-pickup" }] }
+      ],
+      "trafficAllocation": [
+        { "entityId": "700003", "endOfRange": 5000 },
+        { "entityId": "700004", "endOfRange": 10000 }
+      ]
+    }
+  ],
+  "rollouts": [
+    {
+      "id": "400001",
+      "experiments": [
+        {
+          "id": "800001",
+          "key": "default-rollout-300001",
+          "layerId": "400001",
+          "status": "Running",
+          "audienceIds": [],
+          "audienceConditions": [],
+          "forcedVariations": {},
+          "variations": [{ "id": "900001", "key": "off", "featureEnabled": false, "variables": [] }],
+          "trafficAllocation": [{ "entityId": "900001", "endOfRange": 10000 }]
+        }
+      ]
+    },
+    {
+      "id": "400002",
+      "experiments": [
+        {
+          "id": "800002",
+          "key": "default-rollout-300002",
+          "layerId": "400002",
+          "status": "Running",
+          "audienceIds": [],
+          "audienceConditions": [],
+          "forcedVariations": {},
+          "variations": [{ "id": "900002", "key": "off", "featureEnabled": false, "variables": [] }],
+          "trafficAllocation": [{ "entityId": "900002", "endOfRange": 10000 }]
+        }
+      ]
+    }
+  ]
+}

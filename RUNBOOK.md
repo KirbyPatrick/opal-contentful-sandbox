@@ -90,17 +90,19 @@ Handy when you want to point the agent at a specific entry (for example `Update 
 
 Token rotation and the full tool reference are in [docs/opal-api.md](docs/opal-api.md).
 
-## The Example page: Patio Enclosures (recreating a prospect's page for a demo)
+## The Example page: GTI flag demo (Juniper Row)
 
-`/example` is a sandbox page that looks like a prospect's own page. Its copy lives in Contentful (the `example` brand, entry IDs `ex-...`, defined in `seed/brands/example.ts`) so Opal can read and edit it, and `src/app/example/page.tsx` plus the `.pe-*` block in `src/app/globals.css` draw the layout. The page header, nav and footer are fixed labels in the layout, not content.
+`/example` is a sandbox page for prospect demos. Its copy lives in Contentful (the `example` brand, entry IDs `ex-...`, defined in `seed/brands/example.ts`) so Opal can read and edit it, and `src/app/example/page.tsx` plus the `.jr-*` block in `src/app/globals.css` draw the layout.
 
-It currently recreates a sunroom company's home page (header with phone, offers button and zip finder, product nav, hero photo with an anniversary seal and title band, intro line, eight product cards, "How to get started" link columns, product links, footer, and a sticky orange estimate bar with a chat button). Headings and labels match the prospect's page; longer copy is reworded, and the footer says it is a demo mockup. The zip finder submits back to the page, because the site's CSP only allows forms to post to itself.
+It currently holds the **GTI flag demo**: an invented dispensary (Juniper Row) where Optimizely Feature Experimentation picks the hero and the reserve button text on the server, and each variation's copy comes from a Contentful entry. `/flicker-demo` is the intentional bad example. How it works, the four entry IDs, the Optimizely and Vercel setup, the verification script and the talk track are in [docs/gti-flag-demo.md](docs/gti-flag-demo.md).
 
-Stable IDs for building tests in Optimizely's visual editor: `#hero-banner`, `#hero-headline`, `#hero-subhead` (the intro line), `#hero-cta` (the sticky bar's Schedule Now button), `#sticky-cta-bar`, `#offers-cta`, `#phone-cta`, `#zip-locator`, `#product-grid`, `#product-<name>` for each card (for example `#product-sunrooms`), `#get-started`, `#our-products` and `#chat-button`. The page loads the Optimizely Web Experimentation snippet for project 6231585842790400 (`OPTIMIZELY_SNIPPET` in `src/app/example/page.tsx`), and the site allows `https://app.optimizely.com` to embed it, so the visual editor works without a browser extension (see `src/proxy.ts`).
+Stable IDs: `#store-picker`, `#hero-banner`, `#hero-badge`, `#hero-headline`, `#hero-subhead`, `#category-tiles`, `#menu`, `#product-grid`, `#product-<slug>`, `#reserve-<slug>`, `#info-cards` and `#demo-diagnostics` (with `?diag=1`). This page no longer loads the Optimizely Web Experimentation snippet (`/placeholder` still does), and it reads published content only, so `?preview=true` has no effect on it.
+
+The previous build (Patio Enclosures, entries `ex-ct-schedule`, `ex-ct-offers`, `ex-rt-*`, `ex-cg-products`, `ex-it-prod-*`) was unpublished on 2026-12-03 and kept as drafts.
 
 To rebuild it for another prospect:
 
-1. Look at their page (read its text and styles in the browser, take a screenshot) and write the new layout in `src/app/example/page.tsx` and the CSS block (replace the `.pe-*` rules; use a new prefix). For a close match, copy the pixel sizes, colors and spacing from the live page's computed styles at 1440px wide, then compare element positions on both pages. If their font is not available, pick the nearest Google font and tune `letter-spacing` until text widths match (an earlier page used Montserrat at `0.032em` for Gotham SSm; the sunroom page uses Arial, like the prospect).
+1. Look at their page (read its text and styles in the browser, take a screenshot) and write the new layout in `src/app/example/page.tsx` and the CSS block (replace the `.jr-*` rules; use a new prefix). If the new page drops the flag demo, also remove `src/app/flicker-demo`, `src/app/api/track` and `src/lib/flags`, and the visitor cookie in `src/proxy.ts`. For a close match, copy the pixel sizes, colors and spacing from the live page's computed styles at 1440px wide, then compare element positions on both pages. If their font is not available, pick the nearest Google font and tune `letter-spacing` until text widths match (an earlier page used Montserrat at `0.032em` for Gotham SSm; the sunroom page uses Arial, like the prospect).
 2. Rewrite `seed/brands/example.ts` with the new copy. Use the standard content types (rich text, card grid, FAQ, offerings, CTAs). A sandbox brand may have exactly one page.
 3. Photos: search Pixabay, add the picks to `assets/manifest.json` with `"brand": "example"` (keys `example-01` and so on), then `npm run assets:upload`. For a new brand tag, `npm run tags:setup` first. Without a Pixabay key, save the JPEG as `assets/photos/<key>.jpg` and run `npm run assets:upload -- --replace-file <key>`.
 4. `npm run seed -- --dry-run`, then `npm run seed`.
@@ -113,7 +115,7 @@ To rebuild it for another prospect:
 
 Heroes have optional design fields (migration `0002-hero-design`): Design layout (Standard or Quote-first), Overlay color, Button background color, Button text color, Badge position (Center or Top right) and Proof points (up to 3). Empty fields render today's hero, so a published hero without them looks the same as before. Quote-first is a full-width photo with a color gradient on the left, left-aligned text, check-marked proof points, one large quote button and the badge top right (Patio: the 60-year seal; Leafguard: the Lifetime Warranty seal).
 
-Open `/example?preview=true` or `/placeholder?preview=true` to see drafts (Contentful Preview API). This works inside Contentful's Live Preview iframe, where the draft cookie from `/api/draft` is often blocked. Anyone with the link can see those two pages' drafts, so keep sensitive content out of them. Every other page still needs the signed `/api/draft` link.
+Open `/placeholder?preview=true` to see drafts (Contentful Preview API). This works inside Contentful's Live Preview iframe, where the draft cookie from `/api/draft` is often blocked. Anyone with the link can see that page's drafts, so keep sensitive content out of it. (The GTI flag demo on `/example` reads published content only.) Every other page still needs the signed `/api/draft` link.
 
 ## The Placeholder page: Leafguard (a second prospect page)
 
