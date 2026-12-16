@@ -127,3 +127,11 @@ Stable IDs: `#call-banner`, `#call-cta`, `#hero-banner`, `#hero-headline`, `#her
 
 To rebuild it for another prospect, follow the Example steps above with `--brand placeholder` and the `ph-` prefix. There is no prune script for `ph-` entries yet; unpublish stale ones by hand or extend `scripts/prune-example.ts`.
 
+
+## The Patio Enclosures page (a third prospect page)
+
+`/patio-enclosures` recreates patioenclosures.com's home page for sales demos. It is its own sandbox brand, separate from `/example` and `/placeholder`: the `patio-enclosures` brand (entry IDs `pe-...`, internal names `Patio Enclosures - ...`, defined in `seed/brands/patio-enclosures.ts`) holds the copy, and `src/app/patio-enclosures/page.tsx` plus the `.pe-*` block in `src/app/globals.css` draw the layout. Copy matches the prospect word for word. Images and logos are the prospect's own: `assets/prospects/patio-enclosures/` holds the files and a manifest (asset IDs `logo-patio-enclosures`, `img-patio-enclosures-hero`, `-01` to `-08`, `-sun`, `-gdi-tag`, `-badge` and `-quote-hero`), uploaded with `npm run assets:prospect -- patio-enclosures`. Seed or reseed only this brand with `npm run seed -- --brand patio-enclosures`.
+
+The published hero (`pe-he-home`) is the standard design: the photo with the Celebrating 60 Years seal and the title band. A draft change on that entry (status Changed) holds the winning experiment variation: Layout Quote-first, the Unsplash sunroom photo, the #156666 overlay, the orange button, three proof points and the seal top right (`img-patio-enclosures-badge`). Its quote button is a draft CTA, `pe-ct-quote`; the sticky bar always uses `pe-ct-schedule`. Open `/patio-enclosures?preview=true`, or the entry's Live Preview in Contentful (`/api/live-preview` sends `pe-` entries here), to see the draft. Do not publish the hero if the live page should stay as it is. `npm run reset` would put the hero back to the seed (standard) version.
+
+Stable IDs: `#hero-banner`, `#hero-headline`, `#hero-subhead`, `#hero-cta`, `#sticky-cta-bar`, `#offers-cta`, `#phone-cta`, `#zip-locator`, `#product-grid`, `#product-<name>`, `#get-started`, `#our-products` and `#chat-button`; the Quote-first hero adds `#hero-subheadline`, `#hero-proof-points`, `#hero-quote-cta` and `#hero-badge`. This page does not load the Optimizely Web snippet.
