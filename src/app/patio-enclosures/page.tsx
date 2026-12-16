@@ -24,6 +24,11 @@ const SUN_ICON = "img-patio-enclosures-sun";
 const GDI_TAG = "img-patio-enclosures-gdi-tag";
 /** The Celebrating 60 Years seal, cut out of the hero photo, for a hero whose badge position is Top right. */
 const BADGE = "img-patio-enclosures-badge";
+/**
+ * The sticky bar's CTA ("Schedule Now"). It is the hero's CTA in the standard design; a Quote-first hero has
+ * its own quote button CTA, and the sticky bar keeps this one, as on the source page.
+ */
+const SCHEDULE_CTA = "pe-ct-schedule";
 
 /**
  * The Patio Enclosures page: patioenclosures.com's home page recreated for sales demos. Its copy and images
@@ -52,7 +57,7 @@ export default async function PatioEnclosuresPage({ searchParams }: { searchPara
   }
   const hero = g.entry(page.fields.hero);
   const sections = g.entries(page.fields.sections);
-  const schedule = g.entry(hero?.fields.cta);
+  const schedule = g.entry({ sys: { id: SCHEDULE_CTA } }) ?? g.entry(hero?.fields.cta);
 
   return (
     <div className="pe">
