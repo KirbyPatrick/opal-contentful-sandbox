@@ -22,9 +22,9 @@ const CENTURY_BASE = "https://optimizely-cms-demo-two.vercel.app/century";
 const CENTURY_PAGES = [
   { path: "", label: "Overview", name: "All four side by side", desc: "The standard page next to any personalized version, with X-ray." },
   { path: "/plain.html", label: "Standard page", name: "Juniper Ridge", desc: "The same community page every buyer on the interest list gets." },
-  { path: "/taylor.html", label: "First-time buyer | Browsing", name: "Taylor", desc: "Works from home. Saved The Sage. Searching $375K to $450K." },
-  { path: "/jordan.html", label: "Move-up buyer | Touring", name: "Jordan", desc: "Has a dog named Biscuit. Wants a big yard. Toured in Henderson." },
-  { path: "/morgan.html", label: "Ready to buy | Single-story", name: "Morgan", desc: "Saved The Pinyon on Homesite 12. Prequalified." },
+  { path: "/taylor.html", label: "First-time buyer | Browsing", name: "Taylor", desc: "Works from home. Saved The Sage. Searching $400K to $500K." },
+  { path: "/jordan.html", label: "Move-up buyer | Touring", name: "Jordan", desc: "Has a dog named Biscuit. Wants a big yard. Saved The Cypress." },
+  { path: "/morgan.html", label: "Ready to buy | Single-story", name: "Morgan", desc: "Saved The Larkspur on Homesite 12. Prequalified." },
 ];
 
 async function optimizelyBrandsOrNothing(): Promise<OptimizelyBrand[] | null> {
