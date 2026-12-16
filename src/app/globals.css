@@ -1034,7 +1034,7 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
 .pe-social { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 8px; color: #b3e3e8; }
 .pe-social a:hover { color: #fff; }
 .pe-social svg { display: block; }
-.pe-footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 10px; }
+.pe-footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 6px; }
 .pe-footer-links a { color: #fff; }
 .pe-footer-links a:hover { text-decoration: underline; }
 .pe-address { margin-top: 14px !important; line-height: 18px; }
@@ -1137,12 +1137,12 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
   .pe-start-col li a::before { top: 12px; }
   .pe-our-products { padding: 36px 16px; }
   .pe-our-products h2 { font-size: 24px; line-height: 36px; }
-  .pe-products-main { margin-top: 23px; }
-  .pe-products-more { margin-top: 34px; }
+  .pe-products-main { margin-top: 27px; }
+  .pe-products-more { margin-top: 38px; }
   .pe-products-more li { line-height: 14px; }
   .pe-products-main a { font-size: 14px; }
   .pe-products-more a { font-size: 14px; }
-  .pe-footer { padding: 40px 16px 70px; font-size: 12px; line-height: 24px; }
+  .pe-footer { padding: 40px 14px 70px; font-size: 12px; line-height: 24px; }
   .pe-sticky { height: 56px; }
   .pe-sticky-inner { gap: 20px; justify-content: flex-end; padding: 0 64px 0 56px; }
   .pe-sticky p { font-size: 12px; line-height: 15px; font-weight: 700; }
