@@ -1004,10 +1004,10 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
 .pe-card-photo img { width: 100%; height: 100% !important; object-fit: cover; transition: transform 0.3s; }
 .pe-card-photo:hover img { transform: scale(1.04); }
 .pe-card-links { display: flex; background: var(--pe-aqua); }
-.pe-card-links a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 33px; font-size: 15px; color: #41777b; white-space: nowrap; }
+.pe-card-links a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 33px; font-size: 15px; color: var(--pe-teal-deep); white-space: nowrap; }
 .pe-card-links a + a { border-left: 1px solid rgb(255 255 255 / 0.7); }
 .pe-card-links a:hover { background: #87dada; }
-.pe-card-links svg { flex: none; color: #41777b; }
+.pe-card-links svg { flex: none; color: var(--pe-teal-deep); }
 
 /* How to get started */
 .pe-get-started { padding: 52px 0 76px; }
@@ -1103,6 +1103,7 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
   .pe-mobile-call { width: 96px; gap: 4px; }
   .pe-mobile-call .pe-round { width: 40px; height: 40px; }
   .pe-logo, .pe-logo img { width: 120px; }
+  .pe-logo { margin-left: 44px; }
   .pe-menu { width: 64px; }
   .pe-menu summary small { font-size: 12px; }
   .pe-menu summary .pe-round { width: 44px; height: 44px; }
@@ -1111,7 +1112,7 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
   .pe-locator-bar input { width: 118px; padding: 0 8px; }
   /* Like the source: the photo is zoomed so the seal reads, and the title band sits over its lower edge. */
   .pe-hero-media { height: 62.8vw; }
-  .pe-hero-media > img { position: absolute; top: -15.6vw; left: 50%; width: 145.4vw; max-width: none; height: 81.3vw !important; translate: -50% 0; }
+  .pe-hero-media > img { position: absolute; top: -15.6vw; left: -45.4vw; width: 145.4vw; max-width: none; height: 81.3vw !important; }
   .pe-hero-band { height: 57px; padding: 0 16px; background: linear-gradient(rgb(255 255 255 / 0.9), rgb(242 242 242 / 0.94)); }
   .pe-hero-band h1 { font-size: 18px; line-height: 21px; }
   .pe-scroll { display: none; }
@@ -1129,14 +1130,16 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
   .pe-start-title { font-size: 26px; line-height: 1.05; gap: 18px; justify-content: center; text-align: left; }
   .pe-start-title span { max-width: 180px; }
   .pe-start-title img { width: 72px; height: 72px; }
-  .pe-start-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 26px; }
+  .pe-start-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-top: 22px; }
   .pe-start-col h3 { line-height: 38px; margin-bottom: 2px; }
   .pe-start-col ul { padding-left: 50px; }
   .pe-start-col li a { line-height: 30px; font-size: 16px; }
   .pe-start-col li a::before { top: 12px; }
-  .pe-our-products { padding: 32px 16px 36px; }
+  .pe-our-products { padding: 36px 16px; }
   .pe-our-products h2 { font-size: 24px; line-height: 36px; }
-  .pe-products-main { margin-top: 34px; }
+  .pe-products-main { margin-top: 23px; }
+  .pe-products-more { margin-top: 34px; }
+  .pe-products-more li { line-height: 14px; }
   .pe-products-main a { font-size: 14px; }
   .pe-products-more a { font-size: 14px; }
   .pe-footer { padding: 40px 16px 70px; font-size: 12px; line-height: 24px; }
