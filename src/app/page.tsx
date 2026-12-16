@@ -17,6 +17,16 @@ const VERTICALS: Record<string, string> = {
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Century Communities Juniper Ridge demo: static pages hosted on the Optimizely CMS demo site.
+const CENTURY_BASE = "https://optimizely-cms-demo-two.vercel.app/century";
+const CENTURY_PAGES = [
+  { path: "", label: "Overview", name: "All four side by side", desc: "The standard page next to any personalized version, with X-ray." },
+  { path: "/plain.html", label: "Standard page", name: "Juniper Ridge", desc: "The same community page every buyer on the interest list gets." },
+  { path: "/taylor.html", label: "First-time buyer | Browsing", name: "Taylor", desc: "Works from home. Saved The Sage. Searching $375K to $450K." },
+  { path: "/jordan.html", label: "Move-up buyer | Touring", name: "Jordan", desc: "Has a dog named Biscuit. Wants a big yard. Toured in Henderson." },
+  { path: "/morgan.html", label: "Ready to buy | Single-story", name: "Morgan", desc: "Saved The Pinyon on Homesite 12. Prequalified." },
+];
+
 async function optimizelyBrandsOrNothing(): Promise<OptimizelyBrand[] | null> {
   try {
     return await getOptimizelyBrands();
@@ -120,6 +130,28 @@ export default async function Directory() {
               ))}
             </ul>
           )}
+        </section>
+        <section id="century" className="directory-section" aria-labelledby="century-title">
+          <header className="directory-section-head">
+            <span className="env-badge env-optimizely">Personalized pages</span>
+            <h2 id="century-title">Century Communities: Juniper Ridge</h2>
+            <p>One community landing page that Mark rewrites for each buyer. Open a personalized page and click X-ray to see where each piece of content comes from. Buyers and details are simulated.</p>
+          </header>
+          <ul className="directory-grid">
+            {CENTURY_PAGES.map((page) => (
+              <li key={page.path || "overview"}>
+                <a href={`${CENTURY_BASE}${page.path}`} rel="noopener" className="directory-card directory-card-century">
+                  <span className="directory-logo"><span className="directory-example-mark">{page.name}</span></span>
+                  <span className="directory-info">
+                    <span className="eyebrow">{page.label}</span>
+                    <span className="directory-name">{page.name}</span>
+                    <span className="directory-desc">{page.desc}</span>
+                    <span className="directory-visit" aria-hidden="true">Open page</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
         <p className="footnote">Fictional companies. Sample content for illustration only.</p>
       </div>

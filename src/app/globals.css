@@ -1203,4 +1203,7 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
   .lgd-qf-badge { width: 90px; top: 12px; right: 12px; }
 }
 .directory-card-example .directory-logo { background: #f6f5f1; }
+.directory-card-century { --dir-brand: #4A104A; }
+.directory-card-century .directory-logo { background: #f7f2f7; }
+.directory-card-century .directory-example-mark { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: #4A104A; }
 .directory-example-mark { font: 700 1.6rem/1 system-ui, sans-serif; letter-spacing: -0.02em; color: #14161a; }
