@@ -16,7 +16,8 @@ export const brandTag = (slug: string) => `brand:${slug}`;
 /** Sandbox brands (seed/lib/brands.ts) have their own fixed route and are not listed with the six brands. */
 export const EXAMPLE_BRAND_SLUG = "example";
 export const PLACEHOLDER_BRAND_SLUG = "placeholder";
-export const SANDBOX_BRAND_SLUGS: ReadonlySet<string> = new Set([EXAMPLE_BRAND_SLUG, PLACEHOLDER_BRAND_SLUG]);
+export const PATIO_BRAND_SLUG = "patio-enclosures";
+export const SANDBOX_BRAND_SLUGS: ReadonlySet<string> = new Set([EXAMPLE_BRAND_SLUG, PLACEHOLDER_BRAND_SLUG, PATIO_BRAND_SLUG]);
 const FALLBACK_REVALIDATE_SECONDS = 30;
 const BRAND_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

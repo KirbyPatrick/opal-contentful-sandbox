@@ -1,0 +1,25 @@
+{
+  "brand": "patio-enclosures",
+  "source": "https://www.patioenclosures.com/",
+  "notes": [
+    "Images and logos for the Patio Enclosures page (/patio-enclosures), downloaded from the prospect's home page on 2026-12-16. Uploaded by npm run assets:prospect -- patio-enclosures.",
+    "img-patio-enclosures-badge is the Celebrating 60 Years seal cut out of the prospect's hero photo, for the Quote-first hero's top-right corner.",
+    "img-patio-enclosures-quote-hero is the Quote-first hero background from the winning experiment variation (Unsplash photo-1773847469674-189153e5e32d, Unsplash License)."
+  ],
+  "assets": [
+    { "id": "logo-patio-enclosures", "file": "logo-pe.png", "title": "Patio Enclosures, celebrating 60 years" },
+    { "id": "img-patio-enclosures-hero", "file": "hp-hero.jpg", "title": "Sunroom overlooking a lake, with a dining table, sofa and the Celebrating 60 Years seal" },
+    { "id": "img-patio-enclosures-01", "file": "hp-sunroom-sunrooms.jpg", "title": "Sunroom with a wooden dining table and wicker chairs" },
+    { "id": "img-patio-enclosures-02", "file": "hp-sunroom-three-season.jpg", "title": "Three season room on a white house" },
+    { "id": "img-patio-enclosures-03", "file": "hp-sunroom-all-season.jpg", "title": "Four season room with a white railing and steps" },
+    { "id": "img-patio-enclosures-04", "file": "hp-sunroom-screen.jpg", "title": "Screen room with dark frames by a pool" },
+    { "id": "img-patio-enclosures-05", "file": "hp-sunroom-porch-enclosure.jpg", "title": "Enclosed porch with tall glass panels" },
+    { "id": "img-patio-enclosures-06", "file": "hp-sunroom-porch-patio-enclosure.jpg", "title": "Covered porch with flowers on the railing" },
+    { "id": "img-patio-enclosures-07", "file": "hp-sunroom-solarium.png", "title": "Glass-roofed sunroom with a hanging chair" },
+    { "id": "img-patio-enclosures-08", "file": "hp-sunroom-windows.jpg", "title": "Bright living room with large windows" },
+    { "id": "img-patio-enclosures-sun", "file": "icon-sun.png", "title": "Sun icon" },
+    { "id": "img-patio-enclosures-gdi-tag", "file": "gdi-tag.png", "title": "Patio Enclosures is a Great Day Improvements brand" },
+    { "id": "img-patio-enclosures-badge", "file": "badge-60-years.png", "title": "Celebrating 60 Years, Patio Enclosures" },
+    { "id": "img-patio-enclosures-quote-hero", "file": "quote-first-hero.jpg", "title": "Bright sunroom with a wooden table, chairs and a chess set", "credit": "Photo from Unsplash (photo-1773847469674-189153e5e32d), Unsplash License." }
+  ]
+}

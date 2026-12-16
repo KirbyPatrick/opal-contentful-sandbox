@@ -81,11 +81,22 @@ export default async function Directory() {
             ))}
             <li>
               <Link href="/example" className="directory-card directory-card-example">
+                <span className="directory-logo"><span className="directory-example-mark">Example</span></span>
+                <span className="directory-info">
+                  <span className="eyebrow">Sandbox</span>
+                  <span className="directory-name">Example</span>
+                  <span className="directory-desc">A sandbox demo page, at /example.</span>
+                  <span className="directory-visit" aria-hidden="true">Open page</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link href="/patio-enclosures" className="directory-card directory-card-example">
                 <span className="directory-logo"><span className="directory-example-mark">Patio Enclosures</span></span>
                 <span className="directory-info">
                   <span className="eyebrow">Sandbox</span>
                   <span className="directory-name">Patio Enclosures</span>
-                  <span className="directory-desc">A recreated sunroom company home page for a demo, at /example.</span>
+                  <span className="directory-desc">A recreated sunroom company home page for a demo, at /patio-enclosures.</span>
                   <span className="directory-visit" aria-hidden="true">Open page</span>
                 </span>
               </Link>

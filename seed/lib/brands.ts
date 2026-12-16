@@ -31,6 +31,7 @@ export const BRAND_INFO = [
 export const SANDBOX_BRAND_INFO = [
   { key: "example", slug: "example", name: "Patio Enclosures" },
   { key: "placeholder", slug: "placeholder", name: "Leafguard" },
+  { key: "patio-enclosures", slug: "patio-enclosures", name: "Patio Enclosures" },
 ] as const;
 
 export type BrandKey = (typeof BRAND_INFO)[number]["key"] | (typeof SANDBOX_BRAND_INFO)[number]["key"];

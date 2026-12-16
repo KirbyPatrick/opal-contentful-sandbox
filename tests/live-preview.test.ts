@@ -7,6 +7,7 @@ describe("live preview routing", () => {
     assert.equal(livePreviewPath(sandboxSlugFromId("ex-he-home")), "/example?preview=true");
     assert.equal(livePreviewPath(sandboxSlugFromId("ph-he-home")), "/placeholder?preview=true");
     assert.equal(livePreviewPath(sandboxSlugFromId("ex-pa-home")), "/example?preview=true");
+    assert.equal(livePreviewPath(sandboxSlugFromId("pe-he-home")), "/patio-enclosures?preview=true");
   });
 
   it("returns nothing for other brands or unknown slugs", () => {
