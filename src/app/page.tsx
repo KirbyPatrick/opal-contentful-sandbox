@@ -4,6 +4,7 @@ import { SANDBOX_BRAND_SLUGS, getBrandList } from "@/lib/site/contentful";
 import { getOptimizelyBrands } from "@/lib/site/optimizely";
 import type { OptimizelyBrand } from "@/lib/site/optimizely-parse";
 import { isPreview, nonce } from "@/lib/site/load";
+import { getDemos, demoUrl } from "@/lib/site/demos";
 import { safeHex } from "@/lib/site/theme";
 
 const VERTICALS: Record<string, string> = {
@@ -37,6 +38,7 @@ async function optimizelyBrandsOrNothing(): Promise<OptimizelyBrand[] | null> {
 
 export default async function Directory() {
   const [allBrands, optimizely, styleNonce] = await Promise.all([getBrandList(await isPreview()), optimizelyBrandsOrNothing(), nonce()]);
+  const demos = getDemos();
   const brands = allBrands.filter((brand) => !SANDBOX_BRAND_SLUGS.has(brand.slug));
   // Each card shows its brand's colors. Inline styles are blocked by the CSP, so they go in a nonce'd
   // style element; slugs and colors are validated before they are written into it.
@@ -164,6 +166,30 @@ export default async function Directory() {
             ))}
           </ul>
         </section>
+        {demos.length > 0 && (
+          <section id="demos" className="directory-section" aria-labelledby="demos-title">
+            <header className="directory-section-head">
+              <span className="env-badge env-optimizely">1:1 ABM demos</span>
+              <h2 id="demos-title">Prospect demos</h2>
+              <p>One landing page per prospect, personalized for each buyer by Mark. Open a demo to compare the standard page with each buyer and turn on X-ray. Buyers and details are simulated.</p>
+            </header>
+            <ul className="directory-grid">
+              {demos.map((demo) => (
+                <li key={demo.slug}>
+                  <a href={demoUrl(demo)} rel="noopener" className="directory-card directory-card-century">
+                    <span className="directory-logo"><span className="directory-example-mark">{demo.prospect}</span></span>
+                    <span className="directory-info">
+                      <span className="eyebrow">{demo.industry}</span>
+                      <span className="directory-name">{demo.prospect}</span>
+                      <span className="directory-desc">{demo.description}</span>
+                      <span className="directory-visit" aria-hidden="true">Open demo</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <p className="footnote">Fictional companies. Sample content for illustration only.</p>
       </div>
     </main>
