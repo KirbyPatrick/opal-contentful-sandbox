@@ -97,7 +97,7 @@ export default async function ExamplePage({ searchParams }: { searchParams: Prom
               </div>
             </div>
             {heroVariation === "product" && (
-              <img className="jr-hero-still" src="/hero/product.jpg" alt="Flower jar, pre-rolls and gummies on a shelf with price tags" width={480} height={400} />
+              <img className="jr-hero-still" src="/hero/product.jpg" alt="Flower jar, pre-rolls and gummies on a wooden shelf" width={480} height={400} />
             )}
             {heroVariation === "off" && (
               <div className="jr-hero-art" aria-hidden="true">
