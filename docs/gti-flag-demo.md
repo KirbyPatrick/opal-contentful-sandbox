@@ -9,7 +9,7 @@ A demo for Green Thumb Industries (GTI). It shows Optimizely Feature Experimenta
 
 1. **Proxy** (`src/proxy.ts`, Node.js runtime, no SDK): on `/example` and `/flicker-demo` it gives each visitor a random 32-character ID in an httpOnly cookie (`vid`, SameSite Lax, Secure in production), passes it to the page in a request header after deleting any copy the browser sent, sets the CSP nonce, and marks the response `Cache-Control: private, no-store`.
 2. **Server component** (`src/app/example/page.tsx`): asks the Optimizely Node SDK for two flags for that visitor ID.
-   - `rise_home_promo` (rule `rise_home_promo_test`): `percent_off` or `deals` picks the hero.
+   - `hero_banner` (rule `hero_banner_test`): `lifestyle` or `product` picks the hero (lifestyle image vs product image test).
    - `rise_cta` (rule `rise_cta_test`): `reserve_now` or `reserve_for_pickup` picks the reserve button text.
    - Each variation's `contentful_entry_id` variable names a Contentful entry.
 3. **Contentful** (`src/lib/flags/content.ts`): reads those entries from the Delivery API with the read-only token, cached for 30 seconds. If anything fails, the built-in copy in `src/lib/flags/defaults.ts` is used, so the page never goes blank.
@@ -31,8 +31,8 @@ If `OPTIMIZELY_SDK_KEY` is not set, or the datafile cannot be fetched, the site 
 
 | Optimizely variation | `contentful_entry_id` | Copy |
 |---|---|---|
-| `rise_home_promo` / `percent_off` | `ex-he-promo-percent-off` | Take 20% off all flower this week |
-| `rise_home_promo` / `deals` | `ex-he-promo-deals` | Fresh deals every day of the week |
+| `hero_banner` / `lifestyle` | `6ROAqcO5MvtRRTdZmnA8Iy` | Your neighbors already know us. Come say hi. |
+| `hero_banner` / `product` | `4FH7qEn0lyhhKsXWUC2rZ0` | Flower, edibles, and pre-rolls, ready for pickup today |
 | `rise_cta` / `reserve_now` | `ex-ct-reserve-now` | Reserve now |
 | `rise_cta` / `reserve_for_pickup` | `ex-ct-reserve-for-pickup` | Reserve for pickup |
 
@@ -46,14 +46,14 @@ In app.optimizely.com, open your **Feature Experimentation** project. To create 
 1. **Events > Create New Event**. Key: `reservation_click`. Category: Other. Save.
 
 **Flag 1: hero**
-1. **Flags > Create New Flag**. Name and key: `rise_home_promo`. Create.
+1. **Flags > Create New Flag**. Name and key: `hero_banner`. Create.
 2. **Variables** tab: **Add Variable > String**. Key `contentful_entry_id`, default value `ex-he-home`. Save.
 3. **Variations** tab: **Add Variation**.
-   - Key `percent_off`, `contentful_entry_id` = `ex-he-promo-percent-off`. Save.
-   - Add another: key `deals`, `contentful_entry_id` = `ex-he-promo-deals`. Save.
+   - Key `lifestyle`, `contentful_entry_id` = `6ROAqcO5MvtRRTdZmnA8Iy`. Save.
+   - Add another: key `product`, `contentful_entry_id` = `4FH7qEn0lyhhKsXWUC2rZ0`. Save.
 4. Pick the **Development** environment at the top. Click **Add Rule > A/B Test**.
-   - Key: `rise_home_promo_test`. Audience: Everyone. Traffic: 100%.
-   - Variations: `percent_off` 50%, `deals` 50%. Metrics: add `reservation_click`. Save.
+   - Key: `hero_banner_test`. Audience: Everyone. Traffic: 100%.
+   - Variations: `lifestyle` 50%, `product` 50%. Metrics: add `reservation_click`. Save.
 5. Turn the rule on (**Run**), then switch the flag **On** for Development.
 6. Repeat steps 4 and 5 in **Production** when you are ready to go live.
 
