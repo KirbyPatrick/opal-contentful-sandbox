@@ -1,3 +1,4 @@
+import { FlowerArt } from "./flower-art";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
@@ -115,9 +116,9 @@ export default async function ExamplePage({ searchParams }: { searchParams: Prom
         <section id="menu" className="jr-wrap jr-section" aria-labelledby="menu-heading">
           <h2 id="menu-heading">{content.menuHeading}</h2>
           <ul id="product-grid" className="jr-products">
-            {content.products.map((product) => (
+            {content.products.map((product, productIndex) => (
               <li key={product.slug} id={`product-${product.slug}`} className="jr-product">
-                <div className={`jr-product-art jr-art-${product.category.toLowerCase().replace(/[^a-z]+/g, "-")}`} aria-hidden="true" />
+                <FlowerArt index={productIndex} />
                 <p className="jr-product-category">{product.category}</p>
                 <h3>{product.name}</h3>
                 <p className="jr-product-meta">
