@@ -861,7 +861,7 @@ main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; }
 /* Hero variations: lifestyle is a full-width scene behind the text, product is a still life beside it. */
 .jr-hero { position: relative; overflow: hidden; }
 .jr-hero-lifestyle { background: #f2b58a; min-height: 420px; }
-.jr-hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jr-hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
 .jr-hero-lifestyle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(22 58 43 / 0.94) 0%, rgb(22 58 43 / 0.86) 32%, rgb(22 58 43 / 0.15) 56%, rgb(22 58 43 / 0) 72%); }
 .jr-hero-lifestyle .jr-hero-inner { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr); min-height: 420px; }
 @media (max-width: 899px) { .jr-hero-lifestyle::after { background: rgb(22 58 43 / 0.82); } }
