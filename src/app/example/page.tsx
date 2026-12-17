@@ -1,4 +1,5 @@
 import { FlowerArt } from "./flower-art";
+import { LifestyleScene, ProductStill } from "./hero-art";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
@@ -83,6 +84,7 @@ export default async function ExamplePage({ searchParams }: { searchParams: Prom
 
       <main id="main">
         <section id="hero-banner" className={`jr-hero jr-hero-${heroVariation}`} aria-labelledby="hero-headline">
+          {heroVariation === "lifestyle" && <LifestyleScene />}
           <div className="jr-wrap jr-hero-inner">
             <div className="jr-hero-text">
               <p id="hero-badge" className="jr-badge">{content.hero.badge}</p>
@@ -93,9 +95,12 @@ export default async function ExamplePage({ searchParams }: { searchParams: Prom
                 <a className="jr-button jr-button-ghost" href="#info-cards">How pickup works</a>
               </div>
             </div>
-            <div className="jr-hero-art" aria-hidden="true">
-              <span className="jr-hero-art-text">{content.hero.badge}</span>
-            </div>
+            {heroVariation === "product" && <ProductStill />}
+            {heroVariation === "off" && (
+              <div className="jr-hero-art" aria-hidden="true">
+                <span className="jr-hero-art-text">{content.hero.badge}</span>
+              </div>
+            )}
           </div>
         </section>
 
