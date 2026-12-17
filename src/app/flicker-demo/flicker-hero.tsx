@@ -10,7 +10,7 @@ import { CTA_COPY, DEFAULT_CTA, DEFAULT_HERO, HERO_COPY } from "@/lib/flags/defa
  */
 function pickInBrowser() {
   if (typeof window === "undefined") return null;
-  return Math.random() < 0.5 ? HERO_COPY.percent_off : HERO_COPY.deals;
+  return Math.random() < 0.5 ? HERO_COPY.lifestyle : HERO_COPY.product;
 }
 
 export function FlickerHero() {

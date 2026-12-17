@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  *
  * How a request works:
  * 1. src/proxy.ts gives the visitor a random ID in an httpOnly cookie and passes it on in a request header.
- * 2. This server component asks Optimizely (Node SDK, src/lib/flags) for both flags: rise_home_promo picks
+ * 2. This server component asks Optimizely (Node SDK, src/lib/flags) for both flags: hero_banner picks
  *    the hero and rise_cta picks the reserve button text. Each variation names a Contentful entry.
  * 3. It reads those entries from the Delivery API (src/lib/flags/content.ts), with built-in copy as a fallback.
  * 4. The finished HTML goes to the browser. Client components only receive props; none of them call the SDK,

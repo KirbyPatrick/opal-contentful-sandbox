@@ -1,5 +1,8 @@
 import type { CtaVariation, HeroVariation } from "./ids";
 
+/** The earlier promo test (rise_home_promo) variations. Still published by the seed script. */
+export type PromoVariation = "percent_off" | "deals";
+
 /**
  * Built-in copy for the GTI flag demo. The page uses it whenever Contentful cannot be read or an entry is
  * missing, so it never goes blank. It matches what seed/brands/example.ts publishes to Contentful.
@@ -14,6 +17,8 @@ export const ENTRY_IDS = {
   heroDefault: "ex-he-home",
   heroPercentOff: "ex-he-promo-percent-off",
   heroDeals: "ex-he-promo-deals",
+  heroLifestyle: "6ROAqcO5MvtRRTdZmnA8Iy",
+  heroProduct: "4FH7qEn0lyhhKsXWUC2rZ0",
   ctaReserveNow: "ex-ct-reserve-now",
   ctaReserveForPickup: "ex-ct-reserve-for-pickup",
   menuGrid: "ex-cg-menu",
@@ -26,7 +31,7 @@ export const DEFAULT_HERO: HeroCopy = {
   subhead: "Browse the menu, reserve online and pay when you pick up. 21+ with valid ID.",
 };
 
-export const HERO_COPY: Record<HeroVariation, HeroCopy> = {
+export const PROMO_COPY: Record<PromoVariation, HeroCopy> = {
   percent_off: {
     badge: "20% off flower",
     headline: "Take 20% off all flower this week",
@@ -39,7 +44,21 @@ export const HERO_COPY: Record<HeroVariation, HeroCopy> = {
   },
 };
 
-export const HERO_ENTRY: Record<HeroVariation, string> = { percent_off: ENTRY_IDS.heroPercentOff, deals: ENTRY_IDS.heroDeals };
+/** Copy for the hero_banner test (lifestyle photo against product image). Matches the two entries in Contentful. */
+export const HERO_COPY: Record<HeroVariation, HeroCopy> = {
+  lifestyle: {
+    badge: "Your neighborhood dispensary",
+    headline: "Your neighbors already know us. Come say hi.",
+    subhead: "Stop by a welcoming local shop where budtenders know your name and take time with your questions. Reserve online and pick up on your way home.",
+  },
+  product: {
+    badge: "Browse today's menu",
+    headline: "Flower, edibles, and pre-rolls, ready for pickup today",
+    subhead: "See what's on the shelf right now with prices up front. Reserve your picks online and they'll be bagged and waiting when you arrive.",
+  },
+};
+
+export const HERO_ENTRY: Record<HeroVariation, string> = { lifestyle: ENTRY_IDS.heroLifestyle, product: ENTRY_IDS.heroProduct };
 
 export const CTA_COPY: Record<CtaVariation, string> = { reserve_now: "Reserve now", reserve_for_pickup: "Reserve for pickup" };
 export const CTA_ENTRY: Record<CtaVariation, string> = { reserve_now: ENTRY_IDS.ctaReserveNow, reserve_for_pickup: ENTRY_IDS.ctaReserveForPickup };

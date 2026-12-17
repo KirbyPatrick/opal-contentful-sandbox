@@ -19,9 +19,9 @@ export const isEntryId = (value: unknown): value is string => typeof value === "
 /** Logs and the diagnostics strip only ever show the first 8 characters of a visitor ID. */
 export const shortVisitorId = (id: string) => id.slice(0, 8);
 
-export const HERO_FLAG = "rise_home_promo";
-export const HERO_RULE = "rise_home_promo_test";
-export const HERO_VARIATIONS = ["percent_off", "deals"] as const;
+export const HERO_FLAG = "hero_banner";
+export const HERO_RULE = "hero_banner_test";
+export const HERO_VARIATIONS = ["lifestyle", "product"] as const;
 export type HeroVariation = (typeof HERO_VARIATIONS)[number];
 
 export const CTA_FLAG = "rise_cta";

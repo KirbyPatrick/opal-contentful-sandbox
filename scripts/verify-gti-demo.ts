@@ -66,7 +66,7 @@ async function splitAndStickiness() {
     for (const v of batch) { visits.push(v); counts[`hero:${v.hero}`] = (counts[`hero:${v.hero}`] ?? 0) + 1; counts[`cta:${v.cta}`] = (counts[`cta:${v.cta}`] ?? 0) + 1; }
   }
   const share = (key: string) => (counts[key] ?? 0) / visits.length;
-  const balanced = ["hero:percent_off", "hero:deals", "cta:reserve_now", "cta:reserve_for_pickup"].every((k) => share(k) >= 0.35 && share(k) <= 0.65);
+  const balanced = ["hero:lifestyle", "hero:product", "cta:reserve_now", "cta:reserve_for_pickup"].every((k) => share(k) >= 0.35 && share(k) <= 0.65);
   const allOk = visits.every((v) => v.status === 200 && v.cookie);
   let sticky = true;
   for (const v of visits.slice(0, 40)) {

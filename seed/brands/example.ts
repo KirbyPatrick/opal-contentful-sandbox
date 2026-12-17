@@ -1,6 +1,6 @@
 import { assetLink, defineBrand } from "../lib/builders";
 import {
-  CTA_COPY, DEFAULT_HERO, HERO_COPY, INFO_CARDS, INFO_HEADING, MENU_HEADING, PRODUCTS,
+  CTA_COPY, DEFAULT_HERO, PROMO_COPY, INFO_CARDS, INFO_HEADING, MENU_HEADING, PRODUCTS,
 } from "../../src/lib/flags/defaults";
 
 const s = defineBrand("example", "ex");
@@ -42,11 +42,11 @@ const hero = s.hero("home", {
 });
 s.hero("promo-percent-off", {
   internalName: "Example - Home - Hero (rise_home_promo: percent_off)",
-  eyebrow: HERO_COPY.percent_off.badge, headline: HERO_COPY.percent_off.headline, subheadline: HERO_COPY.percent_off.subhead, layout: "text_only",
+  eyebrow: PROMO_COPY.percent_off.badge, headline: PROMO_COPY.percent_off.headline, subheadline: PROMO_COPY.percent_off.subhead, layout: "text_only",
 });
 s.hero("promo-deals", {
   internalName: "Example - Home - Hero (rise_home_promo: deals)",
-  eyebrow: HERO_COPY.deals.badge, headline: HERO_COPY.deals.headline, subheadline: HERO_COPY.deals.subhead, layout: "text_only",
+  eyebrow: PROMO_COPY.deals.badge, headline: PROMO_COPY.deals.headline, subheadline: PROMO_COPY.deals.subhead, layout: "text_only",
 });
 
 // ---------- Menu ----------

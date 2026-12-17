@@ -26,7 +26,7 @@ describe("flag demo allow-lists", () => {
     for (const bad of ["", "-start", "has space", "x".repeat(65), "<script>", null]) assert.ok(!isEntryId(bad), String(bad));
   });
   it("accepts only known variations and events", () => {
-    assert.ok(isHeroVariation("percent_off") && isHeroVariation("deals") && !isHeroVariation("off") && !isHeroVariation("DEALS"));
+    assert.ok(isHeroVariation("lifestyle") && isHeroVariation("product") && !isHeroVariation("off") && !isHeroVariation("DEALS"));
     assert.ok(isCtaVariation("reserve_now") && isCtaVariation("reserve_for_pickup") && !isCtaVariation("buy"));
     assert.ok(isTrackEvent("reservation_click") && !isTrackEvent("purchase"));
   });
@@ -43,7 +43,7 @@ describe("flag demo allow-lists", () => {
 describe("server-side decisions with the local datafile", () => {
   it("splits visitors roughly 50/50 and maps each variation to its Contentful entry", async () => {
     const { engine } = await engineWithLog();
-    const counts = { hero: { percent_off: 0, deals: 0, off: 0 }, cta: { reserve_now: 0, reserve_for_pickup: 0, off: 0 } };
+    const counts = { hero: { lifestyle: 0, product: 0, off: 0 }, cta: { reserve_now: 0, reserve_for_pickup: 0, off: 0 } };
     for (let i = 0; i < 1000; i++) {
       const d = decideAll(engine, visitor());
       counts.hero[d.hero.variation]++;
@@ -52,7 +52,7 @@ describe("server-side decisions with the local datafile", () => {
       if (d.cta.variation !== "off") assert.equal(d.cta.entryId, CTA_ENTRY[d.cta.variation]);
     }
     assert.equal(counts.hero.off + counts.cta.off, 0);
-    for (const n of [counts.hero.percent_off, counts.hero.deals, counts.cta.reserve_now, counts.cta.reserve_for_pickup]) assert.ok(n > 420 && n < 580, `count ${n}`);
+    for (const n of [counts.hero.lifestyle, counts.hero.product, counts.cta.reserve_now, counts.cta.reserve_for_pickup]) assert.ok(n > 420 && n < 580, `count ${n}`);
   });
 
   it("gives the same visitor the same variations every time", async () => {
@@ -70,9 +70,9 @@ describe("server-side decisions with the local datafile", () => {
     await flushEvents(engine);
     assert.equal(log.filter((l) => l.startsWith("impression")).length, 2);
     log.length = 0;
-    const forced = decideAll(engine, visitor(), { hero: "deals", cta: "reserve_for_pickup" });
+    const forced = decideAll(engine, visitor(), { hero: "product", cta: "reserve_for_pickup" });
     await flushEvents(engine);
-    assert.equal(forced.hero.variation, "deals");
+    assert.equal(forced.hero.variation, "product");
     assert.equal(forced.cta.variation, "reserve_for_pickup");
     assert.ok(forced.hero.forced && forced.cta.forced);
     assert.deepEqual(log, []);
